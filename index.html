@@ -1,0 +1,440 @@
+<title>Audit AI Alberghi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pilot indipendente: audit gratuito della visibilità di un hotel negli assistenti AI. Test del 29–30 agosto 2026 su 20 strutture, 65 risposte, 4 interfacce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ink:      #1B2430;
+    --ink-soft: #4A5563;
+    --paper:    #F4F5F3;
+    --card:     #FFFFFF;
+    --rule:     #D3D6D0;
+    --rule-soft:#E4E6E1;
+    --brass:    #8A6B2F;
+    --brass-dim:#F0E9DA;
+    --signal:   #9E3A31;
+    --signal-bg:#F6E8E6;
+    --focus:    #8A6B2F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:      #E9EAE6;
+      --ink-soft: #A3ABB4;
+      --paper:    #10161D;
+      --card:     #18202A;
+      --rule:     #2C3743;
+      --rule-soft:#222C36;
+      --brass:    #CBA560;
+      --brass-dim:#231D12;
+      --signal:   #E08A80;
+      --signal-bg:#2A1A18;
+      --focus:    #CBA560;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:      #E9EAE6;
+    --ink-soft: #A3ABB4;
+    --paper:    #10161D;
+    --card:     #18202A;
+    --rule:     #2C3743;
+    --rule-soft:#222C36;
+    --brass:    #CBA560;
+    --brass-dim:#231D12;
+    --signal:   #E08A80;
+    --signal-bg:#2A1A18;
+    --focus:    #CBA560;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- masthead ---------- */
+  header.masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0 22px;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0;
+  }
+  h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(30px, 5.4vw, 46px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 14px 0 0;
+  }
+  .standfirst {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 16px 0 0;
+    max-width: 62ch;
+  }
+
+  /* ---------- evidence strip ---------- */
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--card);
+    margin: 30px 0 0;
+    overflow: hidden;
+  }
+  .ev {
+    flex: 1 1 128px;
+    padding: 14px 16px;
+    border-right: 1px solid var(--rule-soft);
+  }
+  .ev:last-child { border-right: 0; }
+  .ev dt {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 3px;
+  }
+  .ev dd {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 40px 0; border-bottom: 1px solid var(--rule-soft); }
+  section:last-of-type { border-bottom: 0; }
+
+  h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin: 0 0 8px;
+  }
+  p { margin: 0 0 14px; max-width: 64ch; }
+  p:last-child { margin-bottom: 0; }
+
+  .lede { font-size: 18px; }
+
+  ul.plain { margin: 0 0 14px; padding-left: 20px; max-width: 64ch; }
+  ul.plain li { margin-bottom: 8px; }
+
+  .quiet { color: var(--ink-soft); font-size: 15px; }
+
+  /* ---------- limits callout ---------- */
+  .limits {
+    background: var(--brass-dim);
+    border-left: 3px solid var(--brass);
+    padding: 18px 20px;
+    border-radius: 0 2px 2px 0;
+  }
+  .limits h3 { color: var(--brass); text-transform: uppercase; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; }
+  .limits p { font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- form ---------- */
+  .request {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 26px 24px;
+  }
+  .field { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 5px;
+  }
+  input[type="text"], input[type="url"], input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  input:focus-visible, button:focus-visible, a:focus-visible, input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .consent {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .consent input { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--brass); }
+  button.cta {
+    width: 100%;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  button.cta:hover { background: var(--brass); border-color: var(--brass); color: #fff; }
+  .err { color: var(--signal); font-size: 14px; margin-top: 10px; min-height: 1px; }
+
+  /* ---------- confirmation ---------- */
+  .confirm { display: none; }
+  .confirm.on { display: block; }
+  .confirm-head {
+    background: var(--signal-bg);
+    border-left: 3px solid var(--signal);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .confirm-head p { margin: 0; font-size: 15px; }
+  .composed {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 14px;
+    margin: 0 0 14px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-alt {
+    flex: 1 1 180px;
+    text-align: center;
+    padding: 11px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-alt.primary { background: var(--ink); color: var(--paper); }
+  .btn-alt:hover { border-color: var(--brass); color: var(--brass); background: transparent; }
+  .btn-alt.primary:hover { background: var(--brass); border-color: var(--brass); color: #fff; }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 26px 0 44px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  footer p { max-width: 70ch; margin-bottom: 10px; }
+  footer a { color: var(--brass); }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .ev { flex: 1 1 50%; border-bottom: 1px solid var(--rule-soft); }
+    section { padding: 32px 0; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Pilot indipendente · 29–30 agosto 2026</p>
+    <h1>Quando un viaggiatore chiede a ChatGPT un hotel a Firenze o a Roma, il vostro nome compare?</h1>
+    <p class="standfirst">Abbiamo posto le stesse domande da viaggiatore a quattro assistenti AI e registrato ogni risposta. Su venti strutture osservate, sette non sono mai state nominate.</p>
+
+    <dl class="evidence">
+      <div class="ev"><dt>Strutture</dt><dd>20</dd></div>
+      <div class="ev"><dt>Risposte</dt><dd>65</dd></div>
+      <div class="ev"><dt>Interfacce</dt><dd>4</dd></div>
+      <div class="ev"><dt>Lingue</dt><dd>IT+EN</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Che cosa abbiamo fatto</h2>
+    <p class="lede">Tra il 29 e il 30 agosto 2026 abbiamo interrogato ChatGPT, Claude, Gemini e Perplexity con domande che un viaggiatore pone davvero: «qual è il miglior boutique hotel a Firenze per una coppia», «consigliami un B&amp;B nel centro di Roma», «hotel di fascia media vicino al Duomo».</p>
+    <p>Le domande erano fissate <em>prima</em> di iniziare e identiche per tutte le strutture: nessuna era formulata a favore o a sfavore di un singolo hotel. Metà in italiano, metà in inglese. Ogni risposta è stata salvata per intero, con data, piattaforma e fonti citate.</p>
+
+    <div class="limits">
+      <h3>Limiti dichiarati</h3>
+      <p>Il test copre otto tipi di domanda, quattro interfacce e due giorni. Non misura tutto il traffico AI, non stima prenotazioni perdute e non prova che una struttura sia «invisibile» in generale: dice soltanto che in quelle risposte, in quelle date, non è comparsa. Le risposte degli assistenti cambiano nel tempo e da una esecuzione all'altra — nella nostra ripetizione della stessa domanda la sovrapposizione tra due esecuzioni è arrivata a variare parecchio, ed è proprio per questo che una misurazione singola non basta.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Che cosa ricevete, gratuitamente</h2>
+    <p>Lo stesso lavoro, fatto a mano sulla vostra struttura. Non è un report automatico e non è un abbonamento: è un pilot, e in questa fase ci serve capire se il risultato vi è utile.</p>
+    <ul class="plain">
+      <li>Le <strong>domande esatte</strong> poste agli assistenti per la vostra città e il vostro segmento.</li>
+      <li>Le <strong>risposte integrali</strong>, con la data e la piattaforma: dove comparite e dove no.</li>
+      <li>L'elenco delle <strong>strutture nominate al vostro posto</strong> e delle fonti che gli assistenti hanno citato.</li>
+    </ul>
+    <p class="quiet">Nessun costo, nessuna carta di credito, nessuna installazione. Se il risultato non vi interessa, finisce lì.</p>
+  </section>
+
+  <section>
+    <h2 id="richiesta">Richiedi l'audit gratuito</h2>
+    <p class="quiet">Tre campi. Rispondiamo con l'audit della vostra struttura.</p>
+
+    <div class="request">
+      <form id="f" novalidate>
+        <div class="field">
+          <label for="hotel">Nome della struttura</label>
+          <input type="text" id="hotel" name="hotel" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="site">Sito web</label>
+          <input type="url" id="site" name="site" placeholder="https://" autocomplete="url" required>
+        </div>
+        <div class="field">
+          <label for="email">Email di lavoro</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="ok" required>
+          <label for="ok" style="font-weight:400;margin:0;">Autorizzo Garik Mkrtchyan a usare questi dati <strong>solo</strong> per rispondere a questa richiesta e inviarmi l'audit. Nessun altro uso, nessuna newsletter.</label>
+        </div>
+        <button type="submit" class="cta">Richiedi l'audit gratuito</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="confirm" id="confirm">
+        <div class="confirm-head">
+          <p><strong>Ultimo passaggio:</strong> inviate voi il messaggio qui sotto. Così la richiesta parte dal vostro indirizzo e nessun dato resta su questa pagina.</p>
+        </div>
+        <pre class="composed" id="composed"></pre>
+        <div class="actions">
+          <a class="btn-alt primary" id="mailto" href="#">Apri nella mia email</a>
+          <button type="button" class="btn-alt" id="copy">Copia il testo</button>
+        </div>
+        <p class="quiet" style="margin-top:14px;">Oppure scrivete direttamente a <span class="mono">garik.966666@gmail.com</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Chi c'è dietro.</strong> Pilot indipendente condotto da Garik Mkrtchyan, persona fisica. Non è una società registrata e non esiste, al momento, un servizio a pagamento: questa pagina non vende nulla.</p>
+    <p><strong>Dati personali.</strong> Questa pagina non usa cookie, non traccia i visitatori e non salva nulla di ciò che scrivete: il modulo compone soltanto un messaggio che inviate voi, dal vostro programma di posta. I dati che ci inviate (nome struttura, sito, email) vengono usati unicamente per prepararvi e spedirvi l'audit richiesto, non vengono ceduti a terzi e non alimentano alcuna lista di marketing. Potete chiedere in qualsiasi momento la cancellazione scrivendo a <span class="mono">garik.966666@gmail.com</span>. Tutti i dettagli sono nell'<a href="privacy.html">informativa privacy</a>.</p>
+    <p class="mono" style="font-size:12px;">Test eseguito il 29–30 agosto 2026 · 20 strutture a Firenze e Roma · 65 risposte registrate · ChatGPT, Claude, Gemini, Perplexity · italiano e inglese</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('f');
+  var err = document.getElementById('err');
+  var confirmBox = document.getElementById('confirm');
+  var composed = document.getElementById('composed');
+  var mailtoLink = document.getElementById('mailto');
+  var copyBtn = document.getElementById('copy');
+  var TO = 'garik.966666@gmail.com';
+
+  function build(hotel, site, email) {
+    return 'Richiesta audit AI gratuito\n\n'
+      + 'Struttura: ' + hotel + '\n'
+      + 'Sito web: ' + site + '\n'
+      + 'Email di lavoro: ' + email + '\n\n'
+      + 'Autorizzo l’uso di questi dati esclusivamente per ricevere l’audit richiesto.';
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var hotel = document.getElementById('hotel').value.trim();
+    var site = document.getElementById('site').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var ok = document.getElementById('ok').checked;
+
+    if (!hotel || !site || !email) {
+      err.textContent = 'Compilate i tre campi per continuare.';
+      return;
+    }
+    if (email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+      err.textContent = 'Controllate l’indirizzo email: manca una parte.';
+      return;
+    }
+    if (!ok) {
+      err.textContent = 'Serve la vostra autorizzazione per potervi rispondere.';
+      return;
+    }
+
+    var body = build(hotel, site, email);
+    composed.textContent = 'A: ' + TO + '\nOggetto: Richiesta audit AI — ' + hotel + '\n\n' + body;
+    mailtoLink.setAttribute('href',
+      'mailto:' + TO
+      + '?subject=' + encodeURIComponent('Richiesta audit AI — ' + hotel)
+      + '&body=' + encodeURIComponent(body));
+    f.style.display = 'none';
+    confirmBox.classList.add('on');
+    confirmBox.scrollIntoView({ block: 'nearest' });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var text = composed.textContent;
+    function done() { copyBtn.textContent = 'Copiato'; setTimeout(function () { copyBtn.textContent = 'Copia il testo'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'Selezionate e copiate il testo'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
