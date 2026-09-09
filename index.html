@@ -184,7 +184,7 @@
     letter-spacing: 0.02em;
     margin-bottom: 5px;
   }
-  input[type="text"], input[type="url"], input[type="email"] {
+  input[type="text"], input[type="url"], input[type="email"], input[type="tel"] {
     width: 100%;
     padding: 10px 12px;
     font-family: inherit;
@@ -326,8 +326,15 @@
   </section>
 
   <section>
+    <h2>Da allora</h2>
+    <p>Il pilot di agosto era su venti strutture che non ci avevano chiesto nulla. Da settembre lo facciamo su richiesta, una struttura alla volta: <strong>sei audit preparati e consegnati</strong>, ciascuno con le domande poste per iscritto, la data, il sistema che ha risposto e la risposta salvata come prova.</p>
+    <p>Quello che abbiamo visto finora, in breve: il risultato cambia moltissimo da struttura a struttura — dal <strong>4%</strong> di chi non compare quasi mai al <strong>72%</strong> di chi compare quasi sempre — e quasi sempre il punto debole non è quante volte comparite, ma <em>per che cosa</em>: si compare per il luogo, molto meno per la caratteristica che vi distingue davvero.</p>
+    <p class="quiet">Non pubblichiamo il nome delle strutture analizzate: l'audit è vostro, non nostro. Se un domani vorrete comparire come esempio, ve lo chiederemo prima.</p>
+  </section>
+
+  <section>
     <h2 id="richiesta">Richiedi l'audit gratuito</h2>
-    <p class="quiet">Tre campi. Rispondiamo con l'audit della vostra struttura.</p>
+    <p class="quiet">Tre campi obbligatori, uno facoltativo. Rispondiamo con l'audit della vostra struttura.</p>
 
     <div class="request">
       <form id="f" novalidate>
@@ -343,9 +350,14 @@
           <label for="email">Email di lavoro</label>
           <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
+        <div class="field">
+          <label for="tel">Telefono <span class="quiet" style="font-weight:400;">(facoltativo)</span></label>
+          <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="+39">
+          <p class="quiet" style="margin:6px 0 0;font-size:13px;">Se preferite parlarne invece di scrivere, lasciate un numero: <strong>vi richiamiamo noi</strong>, senza impegno. Se lo lasciate vuoto, vi rispondiamo solo per email.</p>
+        </div>
         <div class="consent">
           <input type="checkbox" id="ok" required>
-          <label for="ok" style="font-weight:400;margin:0;">Autorizzo Garik Mkrtchyan a usare questi dati <strong>solo</strong> per rispondere a questa richiesta e inviarmi l'audit. Nessun altro uso, nessuna newsletter.</label>
+          <label for="ok" style="font-weight:400;margin:0;">Autorizzo Garik Mkrtchyan a usare questi dati <strong>solo</strong> per rispondere a questa richiesta e inviarmi l'audit, <strong>via email o — se ho lasciato un numero — per telefono</strong>. Nessun altro uso, nessuna newsletter.</label>
         </div>
         <button type="submit" class="cta">Richiedi l'audit gratuito</button>
         <p class="err" id="err" role="alert"></p>
@@ -360,14 +372,15 @@
           <a class="btn-alt primary" id="mailto" href="#">Apri nella mia email</a>
           <button type="button" class="btn-alt" id="copy">Copia il testo</button>
         </div>
-        <p class="quiet" style="margin-top:14px;">Oppure scrivete direttamente a <span class="mono">garik.966666@gmail.com</span>.</p>
+        <p class="quiet" style="margin-top:14px;">Oppure scrivete direttamente a <span class="mono">globaltradehub4@gmail.com</span>.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <p><strong>Chi c'è dietro.</strong> Pilot indipendente condotto da Garik Mkrtchyan, persona fisica. Non è una società registrata e non esiste, al momento, un servizio a pagamento: questa pagina non vende nulla.</p>
-    <p><strong>Dati personali.</strong> Questa pagina non usa cookie, non traccia i visitatori e non salva nulla di ciò che scrivete: il modulo compone soltanto un messaggio che inviate voi, dal vostro programma di posta. I dati che ci inviate (nome struttura, sito, email) vengono usati unicamente per prepararvi e spedirvi l'audit richiesto, non vengono ceduti a terzi e non alimentano alcuna lista di marketing. Potete chiedere in qualsiasi momento la cancellazione scrivendo a <span class="mono">garik.966666@gmail.com</span>. Tutti i dettagli sono nell'<a href="privacy.html">informativa privacy</a>.</p>
+    <p><strong>Chi c'è dietro.</strong> Pilot indipendente condotto da Garik Mkrtchyan, persona fisica. Non c'è una redazione né un call center: le domande le poniamo a mano, una per una, e ogni risposta la leggiamo prima di scriverla nel vostro documento. È lento, ed è il motivo per cui lo facciamo su poche strutture alla volta.</p>
+    <p><strong>Che cosa costa.</strong> L'audit è gratuito e senza impegno: <strong>per riceverlo non dovete acquistare nulla</strong>. Se in futuro vorrete che ci occupiamo anche delle correzioni, ve lo proporremo separatamente e sarete liberi di dire di no.</p>
+    <p><strong>Dati personali.</strong> Questa pagina non usa cookie, non traccia i visitatori e non salva nulla di ciò che scrivete: il modulo compone soltanto un messaggio che inviate voi, dal vostro programma di posta. I dati che ci inviate (nome struttura, sito, email e, se lo lasciate, il telefono) vengono usati unicamente per prepararvi e spedirvi l'audit richiesto e per ricontattarvi in merito a questa richiesta — per telefono soltanto se avete lasciato voi il numero. Non vengono ceduti a terzi e non alimentano alcuna lista di marketing. Potete chiedere in qualsiasi momento la cancellazione scrivendo a <span class="mono">globaltradehub4@gmail.com</span>. Tutti i dettagli sono nell'<a href="privacy.html">informativa privacy</a>.</p>
     <p class="mono" style="font-size:12px;">Test eseguito il 29–30 agosto 2026 · 20 strutture a Firenze e Roma · 65 risposte registrate · ChatGPT, Claude, Gemini, Perplexity · italiano e inglese</p>
   </footer>
 </div>
@@ -380,14 +393,17 @@
   var composed = document.getElementById('composed');
   var mailtoLink = document.getElementById('mailto');
   var copyBtn = document.getElementById('copy');
-  var TO = 'garik.966666@gmail.com';
+  var TO = 'globaltradehub4@gmail.com';
 
-  function build(hotel, site, email) {
+  function build(hotel, site, email, tel) {
     return 'Richiesta audit AI gratuito\n\n'
       + 'Struttura: ' + hotel + '\n'
       + 'Sito web: ' + site + '\n'
-      + 'Email di lavoro: ' + email + '\n\n'
-      + 'Autorizzo l’uso di questi dati esclusivamente per ricevere l’audit richiesto.';
+      + 'Email di lavoro: ' + email + '\n'
+      + (tel ? 'Telefono: ' + tel + '\n' : '')
+      + '\n'
+      + 'Autorizzo l’uso di questi dati esclusivamente per ricevere l’audit richiesto'
+      + (tel ? ', via email o per telefono al numero che ho indicato.' : '.');
   }
 
   f.addEventListener('submit', function (e) {
@@ -396,6 +412,7 @@
     var hotel = document.getElementById('hotel').value.trim();
     var site = document.getElementById('site').value.trim();
     var email = document.getElementById('email').value.trim();
+    var tel = document.getElementById('tel').value.trim();
     var ok = document.getElementById('ok').checked;
 
     if (!hotel || !site || !email) {
@@ -411,7 +428,7 @@
       return;
     }
 
-    var body = build(hotel, site, email);
+    var body = build(hotel, site, email, tel);
     composed.textContent = 'A: ' + TO + '\nOggetto: Richiesta audit AI — ' + hotel + '\n\n' + body;
     mailtoLink.setAttribute('href',
       'mailto:' + TO
